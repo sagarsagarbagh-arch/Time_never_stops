@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1d">
+<title>Time Never Stops | Make Every Moment Count</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080d1d;--panel:rgba(17,27,52,.72);--line:rgba(157,180,255,.16);--text:#f3f6ff;--muted:#aab6d1;--cyan:#65e7ed;--violet:#9a8cff;--pink:#ff8ec7;--gold:#ffd98a}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 15%,#18295b 0,transparent 38%),radial-gradient(ellipse at 85% 35%,#321b58 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#0c4557 0,transparent 38%),#080d1d}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 85%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:rgba(7,12,27,.68);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.5px}.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:25px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+main{width:min(1120px,88%);margin:auto}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:115px 0 70px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:50px;padding:8px 14px;color:var(--cyan);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(101,231,237,.06)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.99;letter-spacing:-4px;margin:24px 0}
+.gradient{background:linear-gradient(100deg,var(--cyan),#b6a2ff 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.1rem;line-height:1.85;color:var(--muted);max-width:580px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border:1px solid var(--line);padding:13px 20px;border-radius:12px;font-weight:700;transition:.25s;display:inline-block}
+.btn.primary{background:linear-gradient(100deg,#54dce4,#9c8cff);color:#08101f;border:0;box-shadow:0 10px 35px #65e7ed35}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0005}
+.clock-wrap{position:relative;display:grid;place-items:center;min-height:430px}
+.orbit{width:min(360px,78vw);aspect-ratio:1;border:1px solid #9a8cff55;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 90px #8b7cff20,inset 0 0 70px #8b7cff12;animation:float 6s ease-in-out infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #65e7ed40;border-radius:50%;inset:25px;animation:spin 25s linear infinite}
+.orbit:after{inset:55px;border-color:#ff8ec755;animation-direction:reverse;animation-duration:18s}
+.clock{width:210px;height:210px;border-radius:50%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#1d2b50,#10162e);border:1px solid #ffffff26;box-shadow:0 0 55px #65e7ed22}
+.clock strong{font-family:'Space Grotesk';font-size:2.4rem;letter-spacing:1px}.clock small{color:var(--cyan);letter-spacing:3px;margin-top:8px}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:12%;right:12%}
+section{padding:95px 0;scroll-margin-top:75px}
+.section-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:700}
+h2{font-size:clamp(2.1rem,4vw,3.5rem);letter-spacing:-1.5px;margin:12px 0}
+.section-head p,.muted{color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(14px);transition:.3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#65e7ed0c,transparent 45%,#9a8cff0c);pointer-events:none}
+.card:hover{transform:translateY(-7px);border-color:#65e7ed66;box-shadow:0 18px 45px #0004}
+.icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#65e7ed16;font-size:1.35rem;margin-bottom:18px}
+.card h3{font-size:1.2rem;margin:0 0 10px}.card p{color:var(--muted);line-height:1.75;margin:0}
+.quote{margin:20px auto 0;max-width:850px;text-align:center;padding:38px;border-radius:24px;background:linear-gradient(120deg,#65e7ed12,#9a8cff18);border:1px solid var(--line)}
+.quote blockquote{font:600 clamp(1.3rem,3vw,2rem)/1.5 'Space Grotesk';margin:0 0 18px}
+.quote button,.task button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:#65e7ed;color:#08101f;font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.steps{display:grid;gap:14px}.step{display:flex;gap:16px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.number{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#9a8cff25;color:#c4baff;font-weight:700}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted);line-height:1.65}
+.panel{padding:28px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.panel h3{font-size:1.45rem;margin-top:0}
+.task{display:flex;gap:10px;margin:12px 0;align-items:center;color:var(--muted)}
+.task input{accent-color:var(--cyan);width:18px;height:18px}
+.progress{height:9px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:18px 0 8px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .35s}
+.progress-label{color:var(--muted);font-size:.85rem}
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tip{padding:20px;border:1px solid var(--line);border-radius:16px;background:#101a32a8}
+.tip b{display:block;margin-bottom:7px}.tip p{color:var(--muted);line-height:1.7;margin:0}
+.banner{padding:48px;text-align:center;border-radius:26px;border:1px solid #65e7ed35;background:linear-gradient(120deg,#102b3a,#211d42);box-shadow:0 20px 70px #0003}
+.banner h2{margin-top:0}.banner p{max-width:700px;margin:0 auto 24px;color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:30px 7%;text-align:center;color:#8794b2;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:130px}.hero p{margin:auto}.actions{justify-content:center}.clock-wrap{min-height:350px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:62px;left:0;width:100%;padding:20px;background:#0b1228;flex-direction:column;text-align:center}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:540px){main{width:90%}.grid,.tips{grid-template-columns:1fr}.hero{gap:10px}h1{letter-spacing:-2px}.clock-wrap{min-height:310px}.orbit{width:280px}.clock{width:165px;height:165px}.clock strong{font-size:1.9rem}section{padding:70px 0}.banner{padding:30px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">TIME<span>.</span>MATTERS</a>
+  <div class="navlinks" id="navlinks"><a href="#meaning">Meaning</a><a href="#value">Value of time</a><a href="#manage">Manage time</a><a href="#habits">Habits</a></div>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav>
+<main>
+  <header class="hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">✦ A reminder for every day</div>
+      <h1>TIME NEVER<br><span class="gradient">STOPS.</span></h1>
+      <p>Every second moves forward, whether we use it wisely or let it pass. We cannot pause yesterday or save today's minutes for tomorrow. But we can choose what we do with the time we have right now.</p>
+      <div class="actions"><a class="btn primary" href="#meaning">Explore the message ↗</a><a class="btn" href="#manage">Learn to manage time</a></div>
+    </div>
+    <div class="clock-wrap" aria-label="Animated clock illustration">
+      <div class="orbit"><div class="spark"></div><div class="clock"><strong id="clock">00:00:00</strong><small>KEEP MOVING</small></div></div>
+    </div>
+  </header>
+
+  <section id="meaning" class="reveal">
+    <div class="section-head"><div class="kicker">01 / The message</div><h2>Time never waits for <span class="gradient">anyone.</span></h2><p>Time is one of the few things that is equally given to everyone. Each day has the same number of hours, but the way we use those hours can make a meaningful difference.</p></div>
+    <div class="quote"><blockquote id="quote">“The future depends on what you do today.”</blockquote><button id="newQuote">A new reminder ✨</button></div>
+    <p class="muted" style="max-width:850px;margin:30px auto 0;text-align:center">This idea is not meant to make us rush through life or feel guilty about resting. It reminds us that moments are valuable. We may make mistakes, lose focus, or waste an afternoon, but we can always make a better choice with the next moment. The goal is not to fill every second with work; it is to give our time purpose.</p>
+  </section>
+
+  <section id="value" class="reveal">
+    <div class="section-head"><div class="kicker">02 / Why it matters</div><h2>The value of <span class="gradient">every moment</span></h2><p>Small choices repeated every day can shape our learning, relationships, confidence, and future opportunities.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🌱</div><h3>Growth takes time</h3><p>Learning a skill or understanding a difficult subject does not happen instantly. Regular practice, patience, and steady effort help us improve step by step.</p></article>
+      <article class="card"><div class="icon">🎯</div><h3>Goals need action</h3><p>A goal remains only an idea until we give it time and effort. Breaking it into small tasks makes progress easier to begin and easier to notice.</p></article>
+      <article class="card"><div class="icon">💫</div><h3>Moments matter</h3><p>Time with family, friends, hobbies, and ourselves is valuable too. A balanced life includes responsibilities as well as rest and joyful experiences.</p></article>
+    </div>
+  </section>
+
+  <section id="manage" class="reveal">
+    <div class="section-head"><div class="kicker">03 / Take control</div><h2>How to manage your <span class="gradient">time</span></h2><p>Time management is not about controlling the clock. It is about deciding what deserves your attention and making a realistic plan.</p></div>
+    <div class="split">
+      <div class="steps">
+        <div class="step"><div class="number">1</div><div><h3>Set clear priorities</h3><p>Write down what matters today. Start with the most important task instead of trying to do everything at once.</p></div></div>
+        <div class="step"><div class="number">2</div><div><h3>Break big tasks down</h3><p>Turn a large assignment or goal into smaller steps. A small first step can make a difficult task feel manageable.</p></div></div>
+        <div class="step"><div class="number">3</div><div><h3>Use focused work sessions</h3><p>Try 25 minutes of focused work followed by a short break. Adjust the timing to what feels comfortable and sustainable.</p></div></div>
+        <div class="step"><div class="number">4</div><div><h3>Make room for rest</h3><p>Plan breaks, meals, sleep, and hobbies. Rest helps you recharge; it is part of a healthy schedule, not a failure.</p></div></div>
+      </div>
+      <div class="panel">
+        <h3>✦ Your small daily plan</h3>
+        <p class="muted">Tick the tasks as you complete them. Your progress updates automatically.</p>
+        <label class="task"><input type="checkbox" class="plancheck"> Decide my top priority</label>
+        <label class="task"><input type="checkbox" class="plancheck"> Spend focused time learning</label>
+        <label class="task"><input type="checkbox" class="plancheck"> Finish one important task</label>
+        <label class="task"><input type="checkbox" class="plancheck"> Take a proper break</label>
+        <label class="task"><input type="checkbox" class="plancheck"> Prepare for tomorrow</label>
+        <div class="progress"><span id="progressbar"></span></div>
+        <div class="progress-label" id="progresslabel">0 of 5 completed — every step counts.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habits" class="reveal">
+    <div class="section-head"><div class="kicker">04 / Build better habits</div><h2>Make time work <span class="gradient">with you</span></h2><p>A few practical habits can make your day calmer, clearer, and more productive.</p></div>
+    <div class="tips">
+      <div class="tip"><b>📵 Reduce distractions</b><p>Keep notifications away while studying or working. Give one task your attention before switching to another.</p></div>
+      <div class="tip"><b>📝 Write a short to-do list</b><p>Choose three realistic priorities for the day. A short list is easier to follow than an overwhelming one.</p></div>
+      <div class="tip"><b>⏰ Begin on time</b><p>Starting is often the hardest part. Try working for just five minutes; momentum may follow.</p></div>
+      <div class="tip"><b>🌙 Review your day</b><p>Think about what went well and what you could change tomorrow. Learn from the day without being harsh on yourself.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="banner"><div class="kicker">05 / One final thought</div><h2>Don't wait for the <span class="gradient">perfect moment.</span></h2><p>The perfect time to begin may never arrive. Start with what you have, where you are, and one small action. You cannot control how quickly time moves, but you can choose how meaningfully you use it.</p><a class="btn primary" href="#home">Back to the beginning ↑</a></div>
+  </section>
+</main>
+<footer>TIME.MATTERS · Respect the moment. Build the future. ✦</footer>
+<script>
+const clock = document.getElementById('clock');
+function updateClock(){const now=new Date();clock.textContent=[now.getHours(),now.getMinutes(),now.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')}
+updateClock();setInterval(updateClock,1000);
+
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const checks=[...document.querySelectorAll('.plancheck')];
+function updateProgress(){const done=checks.filter(c=>c.checked).length;document.getElementById('progressbar').style.width=(done/checks.length*100)+'%';document.getElementById('progresslabel').textContent=done+' of '+checks.length+' completed — '+(done===checks.length?'wonderful work!':done===0?'every step counts.':'keep going, one step at a time.')}
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+
+const quotes=['“The future depends on what you do today.”','“Small steps every day lead to big changes.”','“You cannot turn back the clock, but you can make the most of now.”','“A little progress each day adds up to a lot over time.”'];
+document.getElementById('newQuote').addEventListener('click',()=>{const q=document.getElementById('quote');let next;do{next=quotes[Math.floor(Math.random()*quotes.length)]}while(next===q.textContent);q.textContent=next});
+
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+</script>
+</body>
+</html>
